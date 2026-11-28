@@ -1,0 +1,362 @@
+/* Color Scheme - Mobile-First Design */
+:root {
+    --primary-color: #2c3e50;
+    --secondary-color: #3498db;
+    --accent-color: #e74c3c;
+    --bg-color: #f5f7fa;
+    --card-bg: #ffffff;
+    --text-color: #2d3748;
+    --text-muted: #718096;
+    --border-color: #e2e8f0;
+    --nav-bg: #1a202c;
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Reset and Base Styles - Mobile First */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    padding-top: 110px; /* Space for fixed nav */
+    padding-bottom: 20px;
+}
+
+/* Sticky Navigation - Mobile First */
+.main-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background-color: var(--nav-bg);
+    z-index: 1000;
+    box-shadow: var(--shadow-lg);
+}
+
+.nav-header {
+    padding: 12px 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nav-header h1 {
+    color: #ffffff;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.nav-links {
+    display: flex;
+    overflow-x: auto;
+    padding: 8px 12px;
+    gap: 8px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; /* Firefox */
+}
+
+.nav-links::-webkit-scrollbar {
+    display: none; /* Chrome, Safari */
+}
+
+.nav-link {
+    display: inline-block;
+    padding: 8px 16px;
+    color: #cbd5e0;
+    text-decoration: none;
+    white-space: nowrap;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link:active,
+.nav-link.active {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+}
+
+.nav-link.active {
+    background-color: var(--secondary-color);
+}
+
+/* Container - Mobile First */
+.container {
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0;
+}
+
+/* Header - Mobile First */
+header {
+    padding: 20px 16px;
+    background-color: var(--card-bg);
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+}
+
+header h1 {
+    color: var(--primary-color);
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+.subtitle {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+}
+
+.last-updated {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+#lastUpdated {
+    font-weight: 600;
+    color: var(--secondary-color);
+}
+
+/* Main Content - Mobile First */
+main {
+    padding: 0;
+}
+
+/* Category Sections */
+.category {
+    background-color: var(--card-bg);
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+}
+
+.category-title {
+    color: var(--primary-color);
+    font-size: 1.3rem;
+    font-weight: 700;
+    padding: 16px;
+    margin: 0;
+    border-bottom: 2px solid var(--border-color);
+    background-color: #f7fafc;
+}
+
+/* Subcategory - Collapsible */
+.subcategory {
+    border-bottom: 1px solid var(--border-color);
+}
+
+.subcategory:last-child {
+    border-bottom: none;
+}
+
+.subcategory-toggle {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-color);
+    text-align: left;
+    transition: background-color 0.2s ease;
+}
+
+.subcategory-toggle:active {
+    background-color: #f7fafc;
+}
+
+.toggle-icon {
+    font-size: 0.8rem;
+    transition: transform 0.2s ease;
+    color: var(--secondary-color);
+}
+
+.subcategory.collapsed .toggle-icon {
+    transform: rotate(-90deg);
+}
+
+.subcategory-content {
+    max-height: 2000px;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+}
+
+.subcategory.collapsed .subcategory-content {
+    max-height: 0;
+}
+
+/* Entries - Mobile First */
+.entry {
+    background-color: #fafbfc;
+    padding: 16px;
+    border-left: 3px solid var(--accent-color);
+    margin: 0 12px 12px 12px;
+}
+
+.entry:last-child {
+    margin-bottom: 16px;
+}
+
+.entry .date {
+    color: var(--secondary-color);
+    font-weight: 700;
+    font-size: 0.85rem;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.entry div {
+    margin-bottom: 10px;
+    line-height: 1.7;
+    font-size: 0.95rem;
+}
+
+.entry div:last-child {
+    margin-bottom: 0;
+}
+
+.entry strong {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+/* Specific Entry Types */
+.term, .concept, .practice {
+    font-size: 1rem;
+}
+
+.definition, .notes, .reflection {
+    color: var(--text-color);
+    padding-left: 12px;
+    margin-top: 6px;
+}
+
+.usage {
+    font-style: italic;
+    color: var(--text-muted);
+    padding-left: 12px;
+    margin-top: 6px;
+    font-size: 0.9rem;
+}
+
+/* Footer - Mobile First */
+footer {
+    text-align: center;
+    padding: 20px 16px;
+    background-color: var(--card-bg);
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-top: 12px;
+    box-shadow: var(--shadow);
+}
+
+footer p {
+    margin: 0;
+}
+
+/* Tablet and Desktop - Progressive Enhancement */
+@media (min-width: 768px) {
+    body {
+        padding-top: 120px;
+    }
+
+    .nav-header h1 {
+        font-size: 1.5rem;
+    }
+
+    .nav-links {
+        justify-content: center;
+        padding: 10px 20px;
+        gap: 12px;
+    }
+
+    .nav-link {
+        padding: 10px 20px;
+        font-size: 1rem;
+    }
+
+    .container {
+        max-width: 900px;
+        padding: 0 20px;
+    }
+
+    header {
+        padding: 30px 40px;
+        margin-bottom: 20px;
+    }
+
+    header h1 {
+        font-size: 2rem;
+    }
+
+    .subtitle {
+        font-size: 1.1rem;
+    }
+
+    .category {
+        margin-bottom: 20px;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    .category-title {
+        font-size: 1.5rem;
+        padding: 20px 24px;
+    }
+
+    .subcategory-toggle {
+        padding: 16px 24px;
+        font-size: 1.1rem;
+    }
+
+    .entry {
+        padding: 20px 24px;
+        margin: 0 20px 16px 20px;
+        border-radius: 6px;
+    }
+
+    .entry:last-child {
+        margin-bottom: 20px;
+    }
+
+    .entry div {
+        font-size: 1rem;
+    }
+
+    footer {
+        margin-top: 20px;
+        padding: 24px;
+        border-radius: 8px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .container {
+        max-width: 1000px;
+    }
+
+    header h1 {
+        font-size: 2.25rem;
+    }
+
+    .category-title {
+        font-size: 1.6rem;
+    }
+}

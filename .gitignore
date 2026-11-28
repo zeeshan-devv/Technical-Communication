@@ -1,0 +1,10 @@
+# Exclude PDF roadmaps (keep them local only)
+*.pdf
+
+# IDE/Editor folders
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
